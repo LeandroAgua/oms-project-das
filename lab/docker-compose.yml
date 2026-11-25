@@ -1,0 +1,40 @@
+# OMS lab infrastructure: run `docker compose up -d` in this folder.
+# Passwords match the ones already in the services' application.properties.
+services:
+  mysql:
+    image: mysql:8.0
+    # the services use an old MySQL driver (8.0.12); native-password auth avoids TLS/key issues
+    command: ["--default-authentication-plugin=mysql_native_password"]
+    environment:
+      MYSQL_ROOT_PASSWORD: "modassir@123"
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./mysql-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pmodassir@123"]
+      interval: 5s
+      retries: 20
+
+  mongodb:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "8181:8080"   # the gateway expects the issuer at http://localhost:8181
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import:ro
+
+volumes:
+  mysql-data:
+  mongo-data:

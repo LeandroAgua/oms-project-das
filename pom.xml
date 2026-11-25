@@ -28,6 +28,8 @@
         <maven.compiler.target>19</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <spring-cloud.version>2022.0.1</spring-cloud.version>
+        <!-- Course fork: newer Lombok so the project also compiles on JDK 21 -->
+        <lombok.version>1.18.34</lombok.version>
     </properties>
 
 
