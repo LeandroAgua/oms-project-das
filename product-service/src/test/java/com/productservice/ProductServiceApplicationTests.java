@@ -25,6 +25,8 @@ import org.testcontainers.utility.DockerImageName;
 
 import java.math.BigDecimal;
 
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
@@ -58,16 +60,19 @@ class ProductServiceApplicationTests {
         ProductRequest productRequest = getProductRequest() ;
         String productRequestString = objectMapper.writeValueAsString(productRequest) ;
 
-         mockMvc.perform(MockMvcRequestBuilders.post("/api/product/create")
+         mockMvc.perform(MockMvcRequestBuilders.post("/api/products")
                  .contentType("application/json")
                  .content(productRequestString))
-                 .andExpect(status().isCreated()) ;
+                 .andExpect(status().isCreated())
+                 .andExpect(jsonPath("$.id").isNotEmpty())
+                 .andExpect(jsonPath("$.name").value("iphone 13"))
+                 .andExpect(header().exists("Location")) ;
         Assertions.assertEquals(1, productRepository.findAll().size());
     }
 
     @Test
     void shouldfetchAllProduct() throws Exception {
-        mockMvc.perform(MockMvcRequestBuilders.get("/api/product/allProducts")
+        mockMvc.perform(MockMvcRequestBuilders.get("/api/products")
                         .accept("application/json"))
                 .andExpect(status().isOk()) ;
     }

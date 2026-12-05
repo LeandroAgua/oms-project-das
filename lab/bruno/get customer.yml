@@ -5,8 +5,17 @@ info:
 
 http:
   method: GET
-  url: "{{base_url}}/api/customer/533707a2-1cc1-48c3-9698-bc2bf718bdc2"
+  url: "{{base_url}}/api/customers/{{customerId}}"
   auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("200 OK with the customer created by 'add customer'", function () {
+          expect(res.getStatus()).to.equal(200);
+          expect(res.getBody().id).to.equal(bru.getVar("customerId"));
+        });
 
 settings:
   encodeUrl: true

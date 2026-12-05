@@ -11,10 +11,10 @@ import java.util.List;
 
 /**
  * The path prefix must match the gateway route predicate
- * (Path=/api/customer/** in api-gateway's application.properties).
+ * (Path=/api/customers/** in api-gateway's application.properties).
  */
 @RestController
-@RequestMapping("/api/customer")
+@RequestMapping("/api/customers")
 public class CustomerController {
 
     private final CustomerService customerService;

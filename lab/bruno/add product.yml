@@ -1,0 +1,39 @@
+info:
+  name: add product
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/products"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "iphone 13",
+        "description": "iphone 13 mini",
+        "price": 1200
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("201 Created", function () {
+          expect(res.getStatus()).to.equal(201);
+        });
+        test("returns the created product", function () {
+          expect(res.getBody().id).to.be.a("string").and.not.empty;
+          expect(res.getBody().name).to.equal("iphone 13");
+        });
+        test("Location header points to the new product", function () {
+          expect(res.getHeader("location")).to.contain("/api/products/" + res.getBody().id);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

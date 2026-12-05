@@ -25,7 +25,7 @@ class CustomerServiceApplicationTests {
 
     @Test
     void createsAndFetchesCustomer() throws Exception {
-        String body = mockMvc.perform(post("/api/customer")
+        String body = mockMvc.perform(post("/api/customers")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"name\":\"Ada\",\"email\":\"ada@example.com\"}"))
                 .andExpect(status().isCreated())
@@ -34,14 +34,14 @@ class CustomerServiceApplicationTests {
 
         String id = body.replaceAll(".*\"id\":\"([^\"]+)\".*", "$1");
 
-        mockMvc.perform(get("/api/customer/{id}", id))
+        mockMvc.perform(get("/api/customers/{id}", id))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("Ada"));
     }
 
     @Test
     void unknownCustomerIs404() throws Exception {
-        mockMvc.perform(get("/api/customer/{id}", "does-not-exist"))
+        mockMvc.perform(get("/api/customers/{id}", "does-not-exist"))
                 .andExpect(status().isNotFound());
     }
 }
