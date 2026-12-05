@@ -1,0 +1,23 @@
+info:
+  name: add customer
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/api/customer"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Ada",
+        "email": "ada@example.com"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
