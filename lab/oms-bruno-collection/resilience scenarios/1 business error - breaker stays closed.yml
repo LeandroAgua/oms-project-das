@@ -1,0 +1,28 @@
+info:
+  name: 1 business error - breaker stays closed
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{restockUrl}}/actuator/health"
+
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        // Run after sending 'restock unknown sku' several times.
+        test("breaker CLOSED, no failures counted", function () {
+          const cb = res.getBody().components.circuitBreakers.details.inventoryRestock.details;
+          expect(cb.state).to.equal("CLOSED");
+          expect(cb.failedCalls).to.equal(0);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

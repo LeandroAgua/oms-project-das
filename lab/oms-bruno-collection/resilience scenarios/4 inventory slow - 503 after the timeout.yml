@@ -1,0 +1,33 @@
+info:
+  name: 4 inventory slow - 503 after the timeout
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/restocks"
+  body:
+    type: json
+    data: |-
+      {
+        "skuCode": "iphone13_mini",
+        "quantity": 5
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        // Start inventory with --inventory.restock.delay-ms=5000 (timeout is 2 s).
+        test("503 after about the 2 s timeout, not the 5 s delay", function () {
+          expect(res.getStatus()).to.equal(503);
+          expect(res.getResponseTime()).to.be.below(4000);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

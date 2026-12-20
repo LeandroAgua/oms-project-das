@@ -1,0 +1,33 @@
+info:
+  name: 2 inventory down - restock gives 503
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_url}}/api/restocks"
+  body:
+    type: json
+    data: |-
+      {
+        "skuCode": "iphone13_mini",
+        "quantity": 5
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        // Stop inventory-service first, then send this 5+ times.
+        test("503 with a clear message, nothing recorded", function () {
+          expect(res.getStatus()).to.equal(503);
+          expect(res.getBody().detail).to.contain("not recorded");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

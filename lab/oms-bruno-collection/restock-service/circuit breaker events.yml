@@ -1,0 +1,26 @@
+info:
+  name: circuit breaker events
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{restockUrl}}/actuator/circuitbreakerevents/inventoryRestock"
+
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("200 with the event log", function () {
+          expect(res.getStatus()).to.equal(200);
+          expect(res.getBody().circuitBreakerEvents).to.be.an("array");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

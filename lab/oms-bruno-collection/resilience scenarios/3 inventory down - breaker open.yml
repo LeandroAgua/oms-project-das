@@ -1,0 +1,26 @@
+info:
+  name: 3 inventory down - breaker open
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{restockUrl}}/actuator/health"
+
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("breaker OPEN after enough failures", function () {
+          const cb = res.getBody().components.circuitBreakers.details.inventoryRestock.details;
+          expect(cb.state).to.equal("OPEN");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

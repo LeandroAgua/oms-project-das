@@ -1,0 +1,27 @@
+info:
+  name: actuator health
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{restockUrl}}/actuator/health"
+
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("200 and the inventoryRestock breaker is listed", function () {
+          expect(res.getStatus()).to.equal(200);
+          const cb = res.getBody().components.circuitBreakers.details.inventoryRestock.details;
+          expect(cb.state).to.be.oneOf(["CLOSED", "OPEN", "HALF_OPEN"]);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
