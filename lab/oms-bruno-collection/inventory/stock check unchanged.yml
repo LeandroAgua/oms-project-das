@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{inventoryUrl}}/api/inventory?skuCode=iphone13_mini"
+  url: "{{inventory_url}}/api/inventory?skuCode=iphone13_mini"
 
   auth: inherit
 

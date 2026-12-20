@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{restockUrl}}/actuator/circuitbreakerevents/inventoryRestock"
+  url: "{{restock_url}}/actuator/circuitbreakerevents/inventoryRestock"
 
   auth: inherit
 

@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{restockUrl}}/actuator/health"
+  url: "{{restock_url}}/actuator/health"
 
   auth: inherit
 

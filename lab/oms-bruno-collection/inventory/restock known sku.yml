@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{inventoryUrl}}/api/inventory/iphone13_mini/restocks"
+  url: "{{inventory_url}}/api/inventory/iphone13_mini/restocks"
   body:
     type: json
     data: |-
