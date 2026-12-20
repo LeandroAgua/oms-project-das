@@ -32,6 +32,10 @@ public class RestockService {
     /**
      * Asks inventory to add the stock first; the restock is recorded only if inventory confirmed it.
      * Any error from inventory propagates before save(), so nothing is recorded on failure.
+     *
+     * Retry decision: no automatic retry. A restock is a write: if inventory applied it but
+     * the response was lost (timeout), retrying would add the stock twice. The client gets
+     * a 503 saying nothing was recorded and decides; it can check the stock first.
      */
     public RestockResponse restock(RestockRequest request) {
         if (request.skuCode() == null || request.skuCode().isBlank()) {

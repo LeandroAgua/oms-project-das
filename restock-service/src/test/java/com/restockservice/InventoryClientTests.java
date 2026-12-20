@@ -29,7 +29,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class InventoryClientTests {
 
     private static InventoryClient clientAnswering(ExchangeFunction exchange) {
-        return new InventoryClient(WebClient.builder().exchangeFunction(exchange), "http://inventory-service");
+        return new InventoryClient(WebClient.builder().exchangeFunction(exchange), "http://inventory-service",
+                java.time.Duration.ofSeconds(2));
     }
 
     private static ExchangeFunction answer(HttpStatus status, String json) {
