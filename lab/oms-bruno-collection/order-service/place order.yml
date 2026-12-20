@@ -1,0 +1,35 @@
+info:
+  name: place order
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{base_url}}/api/orders"
+  body:
+    type: json
+    data: |-
+      {
+        "orderLineItemsListDto": [
+          { "skuCode": "iphone13_mini", "price": 1200, "quantity": 1 }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("201 Created", function () {
+          expect(res.getStatus()).to.equal(201);
+        });
+        test("order placed (order-service still reaches inventory)", function () {
+          expect(res.getBody()).to.contain("Order Placed successfully");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
