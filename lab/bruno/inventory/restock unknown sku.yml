@@ -1,0 +1,29 @@
+info:
+  name: restock unknown sku
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{inventoryUrl}}/api/inventory/does_not_exist/restocks"
+  body:
+    type: json
+    data: |-
+      { "quantity": 20 }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("404 Not Found", function () {
+          expect(res.getStatus()).to.equal(404);
+          expect(res.getBody().detail).to.contain("does_not_exist");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
