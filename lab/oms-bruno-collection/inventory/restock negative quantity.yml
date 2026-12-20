@@ -1,0 +1,28 @@
+info:
+  name: restock negative quantity
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{inventoryUrl}}/api/inventory/iphone13_mini/restocks"
+  body:
+    type: json
+    data: |-
+      { "quantity": -5 }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("400 Bad Request", function () {
+          expect(res.getStatus()).to.equal(400);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

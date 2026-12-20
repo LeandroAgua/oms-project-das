@@ -1,0 +1,31 @@
+info:
+  name: restock invalid quantity
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/api/restocks"
+  body:
+    type: json
+    data: |-
+      {
+        "skuCode": "iphone13_mini",
+        "quantity": 0
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("400 Bad Request, passed on from inventory", function () {
+          expect(res.getStatus()).to.equal(400);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
